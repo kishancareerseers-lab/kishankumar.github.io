@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Kishan Kumar — Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080c14;
+  --s1:#0d1220;
+  --s2:#111827;
+  --s3:#1a2236;
+  --b:rgba(255,255,255,0.06);
+  --b2:rgba(255,255,255,0.12);
+  --b3:rgba(0,212,255,0.2);
+  --text:#eef0f4;
+  --muted:#7a8499;
+  --dim:#3d4a5c;
+  --cyan:#00d4ff;
+  --cyan-bg:rgba(0,212,255,0.08);
+  --cyan-glow:rgba(0,212,255,0.15);
+  --green:#00e5a0;
+  --green-bg:rgba(0,229,160,0.08);
+  --purple:#a78bfa;
+  --purple-bg:rgba(167,139,250,0.08);
+  --amber:#fbbf24;
+  --amber-bg:rgba(251,191,36,0.08);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.syne{font-family:'Syne',sans-serif}
+
+/* ── GRID BACKGROUND ── */
+#grid-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.4}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  background:rgba(8,12,20,0.75);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--b);
+  padding:0 clamp(1.5rem,5vw,4rem);
+  display:flex;align-items:center;justify-content:space-between;
+  height:62px;
+}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;letter-spacing:0.02em}
+.nav-logo span{color:var(--cyan)}
+.nav-links{display:flex;gap:2.5rem}
+.nav-links a{font-size:13px;color:var(--muted);transition:color 0.2s;letter-spacing:0.01em}
+.nav-links a:hover{color:var(--text)}
+.nav-btn{
+  font-size:13px;font-weight:500;letter-spacing:0.02em;
+  border:1px solid var(--b3);color:var(--cyan);
+  padding:7px 20px;border-radius:100px;
+  background:var(--cyan-bg);
+  transition:all 0.2s;
+}
+.nav-btn:hover{background:var(--cyan);color:var(--bg)}
+
+/* ── PAGE WRAPPER ── */
+.page{position:relative;z-index:10;max-width:1040px;margin:0 auto;padding:0 clamp(1.5rem,5vw,3rem)}
+
+/* ══════════════════════════════
+   HERO
+══════════════════════════════ */
+#hero{min-height:100vh;display:flex;align-items:center;padding-top:62px}
+.hero-inner{padding:6rem 0 5rem;width:100%}
+
+.hero-chip{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(0,229,160,0.25);
+  background:rgba(0,229,160,0.06);
+  color:var(--green);
+  font-size:12px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;
+  padding:6px 16px;border-radius:100px;
+  margin-bottom:2.5rem;
+}
+.chip-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(0,229,160,0.5)}50%{opacity:0.5;box-shadow:0 0 0 6px rgba(0,229,160,0)}}
+
+.hero-headline{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(3rem,7vw,5.5rem);
+  font-weight:800;
+  line-height:1.0;
+  letter-spacing:-0.04em;
+  margin-bottom:1.75rem;
+}
+.hero-headline .line2{
+  background:linear-gradient(90deg,var(--cyan),var(--purple));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-sub{
+  font-size:1.05rem;color:var(--muted);
+  max-width:540px;line-height:1.8;
+  margin-bottom:2.75rem;font-weight:300;
+}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:5rem}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 26px;border-radius:100px;
+  font-size:14px;font-weight:500;letter-spacing:0.01em;
+  cursor:pointer;transition:all 0.2s;border:none;
+}
+.btn-cyan{background:var(--cyan);color:var(--bg);font-weight:600}
+.btn-cyan:hover{box-shadow:0 0 30px rgba(0,212,255,0.4);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--b2)}
+.btn-outline:hover{background:var(--s3);border-color:var(--b3)}
+
+/* stat bento row */
+.stat-bento{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+.stat-card{
+  background:var(--s1);
+  border:1px solid var(--b);
+  border-radius:16px;
+  padding:1.4rem 1.25rem;
+  position:relative;overflow:hidden;
+  transition:border-color 0.3s;
+}
+.stat-card::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:2px;
+  border-radius:16px 16px 0 0;
+}
+.stat-card:nth-child(1)::before{background:var(--cyan)}
+.stat-card:nth-child(2)::before{background:var(--green)}
+.stat-card:nth-child(3)::before{background:var(--purple)}
+.stat-card:nth-child(4)::before{background:var(--amber)}
+.stat-card:hover{border-color:var(--b2)}
+.stat-n{
+  font-family:'Syne',sans-serif;
+  font-size:2.2rem;font-weight:800;
+  letter-spacing:-0.04em;
+  display:block;margin-bottom:6px;
+}
+.stat-card:nth-child(1) .stat-n{color:var(--cyan)}
+.stat-card:nth-child(2) .stat-n{color:var(--green)}
+.stat-card:nth-child(3) .stat-n{color:var(--purple)}
+.stat-card:nth-child(4) .stat-n{color:var(--amber)}
+.stat-l{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* ══════════════════════════════
+   SECTION SCAFFOLDING
+══════════════════════════════ */
+section.page{padding-top:6rem;padding-bottom:2rem}
+.sec-eye{
+  font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--cyan);margin-bottom:0.75rem;display:flex;align-items:center;gap:8px;
+}
+.sec-eye::before{content:'';display:inline-block;width:20px;height:1px;background:var(--cyan)}
+h2.syne{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:700;letter-spacing:-0.03em;margin-bottom:2.75rem}
+hr.rule{border:none;border-top:1px solid var(--b);max-width:1040px;margin:0 auto;position:relative;z-index:10}
+
+/* ══════════════════════════════
+   SKILLS
+══════════════════════════════ */
+.skills-bento{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.sk-card{
+  background:var(--s1);border:1px solid var(--b);border-radius:16px;
+  padding:1.6rem 1.75rem;transition:border-color 0.25s,background 0.25s;
+}
+.sk-card:hover{border-color:var(--b2);background:var(--s2)}
+.sk-head{display:flex;align-items:center;gap:12px;margin-bottom:1.1rem}
+.sk-icon{
+  width:40px;height:40px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+  flex-shrink:0;
+}
+.sk-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;letter-spacing:-0.01em}
+.sk-sub{font-size:12px;color:var(--muted);margin-top:1px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{
+  font-size:12px;padding:4px 13px;border-radius:100px;
+  background:var(--s3);color:var(--muted);
+  border:1px solid var(--b);
+  transition:all 0.2s;
+}
+.sk-card:hover .chip{border-color:var(--b2)}
+
+/* ══════════════════════════════
+   PROJECTS — bento layout
+══════════════════════════════ */
+.proj-bento{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:auto auto;
+  gap:14px;
+}
+.proj-card{
+  background:var(--s1);border:1px solid var(--b);border-radius:16px;
+  padding:2rem;position:relative;overflow:hidden;
+  transition:border-color 0.25s,transform 0.25s;
+  display:flex;flex-direction:column;
+}
+.proj-card:hover{border-color:var(--b3);transform:translateY(-2px)}
+.proj-card.wide{grid-column:span 2}
+
+/* glow orb per card */
+.proj-card::after{
+  content:'';position:absolute;
+  width:200px;height:200px;border-radius:50%;
+  filter:blur(60px);pointer-events:none;
+  top:-40px;right:-40px;opacity:0;
+  transition:opacity 0.4s;
+}
+.proj-card:nth-child(1)::after{background:var(--cyan)}
+.proj-card:nth-child(2)::after{background:var(--green)}
+.proj-card:hover::after{opacity:0.06}
+
+.proj-tag{
+  font-size:11px;font-weight:500;letter-spacing:0.04em;
+  padding:4px 12px;border-radius:100px;
+  width:fit-content;margin-bottom:1.25rem;
+}
+.proj-num{
+  font-family:'Syne',sans-serif;
+  position:absolute;top:1.75rem;right:1.75rem;
+  font-size:3rem;font-weight:800;color:var(--b);
+  letter-spacing:-0.05em;line-height:1;
+  pointer-events:none;
+  transition:color 0.3s;
+}
+.proj-card:hover .proj-num{color:rgba(255,255,255,0.05)}
+.proj-title{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:0.75rem}
+.proj-desc{font-size:13px;color:var(--muted);line-height:1.75;flex:1}
+.proj-metrics{display:flex;flex-wrap:wrap;gap:7px;margin-top:1.25rem}
+.metric{
+  font-size:11px;padding:4px 12px;border-radius:100px;
+  border:1px solid var(--b2);color:var(--muted);
+}
+.metric strong{color:var(--text);font-weight:500}
+.proj-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:1.5rem;padding-top:1.25rem;
+  border-top:1px solid var(--b);
+}
+.proj-stack{display:flex;gap:6px;flex-wrap:wrap}
+.stack-chip{font-size:11px;color:var(--dim);letter-spacing:0.02em}
+.proj-arrow{
+  width:32px;height:32px;border-radius:50%;
+  border:1px solid var(--b2);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);font-size:14px;
+  transition:all 0.2s;flex-shrink:0;
+}
+.proj-card:hover .proj-arrow{background:var(--cyan);border-color:var(--cyan);color:var(--bg)}
+
+/* ══════════════════════════════
+   EXPERIENCE
+══════════════════════════════ */
+.timeline{display:flex;flex-direction:column;gap:14px}
+.tl-card{
+  background:var(--s1);border:1px solid var(--b);border-radius:16px;
+  padding:2rem 2.25rem;position:relative;overflow:hidden;
+  transition:border-color 0.25s;
+}
+.tl-card:hover{border-color:var(--b2)}
+.tl-accent{
+  position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:16px 0 0 16px;
+}
+.tl-head{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  flex-wrap:wrap;gap:0.75rem;margin-bottom:1.5rem;
+}
+.tl-role{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;letter-spacing:-0.01em}
+.tl-co{font-size:13px;color:var(--muted);margin-top:4px}
+.tl-badge{
+  font-size:11px;font-weight:500;padding:5px 14px;border-radius:100px;
+  background:var(--s3);color:var(--muted);border:1px solid var(--b2);
+  white-space:nowrap;letter-spacing:0.02em;
+}
+.tl-ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.tl-ul li{
+  font-size:13.5px;color:var(--muted);line-height:1.7;
+  padding-left:1.25rem;position:relative;
+}
+.tl-ul li::before{
+  content:'';position:absolute;left:0;top:10px;
+  width:5px;height:5px;border-radius:50%;background:currentColor;
+}
+.tl-card.work .tl-ul li::before{background:var(--cyan)}
+.tl-card.edu .tl-ul li::before{background:var(--purple)}
+.tl-ul li strong{color:var(--text);font-weight:500}
+
+/* ══════════════════════════════
+   CONTACT
+══════════════════════════════ */
+#contact{padding-bottom:8rem}
+.contact-box{
+  background:var(--s1);border:1px solid var(--b);border-radius:20px;
+  padding:4.5rem 3rem;text-align:center;
+  position:relative;overflow:hidden;
+}
+.contact-box::before{
+  content:'';position:absolute;
+  width:500px;height:300px;
+  background:radial-gradient(ellipse,rgba(0,212,255,0.06) 0%,transparent 70%);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+.contact-box h2{font-family:'Syne',sans-serif;font-size:2rem;font-weight:700;letter-spacing:-0.03em;margin-bottom:0.75rem}
+.contact-box p{color:var(--muted);font-size:14px;max-width:420px;margin:0 auto 2.5rem;line-height:1.75}
+.contact-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.cl{
+  display:flex;align-items:center;gap:9px;
+  font-size:13px;color:var(--muted);
+  background:var(--s2);border:1px solid var(--b2);
+  padding:11px 20px;border-radius:100px;
+  transition:all 0.22s;
+}
+.cl:hover{color:var(--text);border-color:var(--cyan);background:var(--cyan-bg)}
+.cl-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+footer{
+  position:relative;z-index:10;
+  border-top:1px solid var(--b);
+  padding:2rem clamp(1.5rem,5vw,4rem);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+}
+.ft{font-size:12px;color:var(--dim)}
+.fu{font-size:12px;color:var(--cyan);font-family:'Syne',sans-serif;font-weight:600;letter-spacing:0.02em}
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+@media(max-width:760px){
+  .stat-bento{grid-template-columns:repeat(2,1fr)}
+  .skills-bento{grid-template-columns:1fr}
+  .proj-bento{grid-template-columns:1fr}
+  .proj-card.wide{grid-column:span 1}
+  .contact-box{padding:3rem 1.5rem}
+  .hero-headline{font-size:2.6rem}
+  .nav-links{gap:1.25rem}
+  .nav-btn{display:none}
+}
+@media(max-width:480px){
+  .stat-bento{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- animated grid -->
+<canvas id="grid-canvas"></canvas>
+
+<nav>
+  <span class="nav-logo">K<span>.</span>Kumar</span>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a class="nav-btn" href="mailto:kishan1602kumar@gmail.com">Hire me</a>
+</nav>
+
+<!-- ══ HERO ══ -->
+<div class="page" id="hero">
+  <div class="hero-inner">
+    <div class="hero-chip"><span class="chip-dot"></span>Open to opportunities</div>
+    <h1 class="hero-headline syne">
+      Data is messy.<br/>
+      <span class="line2">Decisions shouldn't be.</span>
+    </h1>
+    <p class="hero-sub">I'm Kishan — a data analyst who turns large, complex datasets into structured insights. SQL pipelines, Power BI dashboards, stakeholder reports. Based in Hyderabad.</p>
+    <div class="hero-actions">
+      <a class="btn btn-cyan" href="mailto:kishan1602kumar@gmail.com">Get in touch &rarr;</a>
+      <a class="btn btn-outline" href="https://linkedin.com/in/kishan-kumar-620b8a200" target="_blank">LinkedIn &nearr;</a>
+      <a class="btn btn-outline" href="https://github.com" target="_blank">GitHub &nearr;</a>
+    </div>
+    <div class="stat-bento">
+      <div class="stat-card">
+        <span class="stat-n">1+</span>
+        <span class="stat-l">Year of consulting experience</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-n">110K+</span>
+        <span class="stat-l">Records analysed across projects</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-n">20%</span>
+        <span class="stat-l">Reporting time reduced for client</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-n">50+</span>
+        <span class="stat-l">Test cases designed & executed</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="rule"/>
+
+<!-- ══ SKILLS ══ -->
+<section class="page" id="skills">
+  <p class="sec-eye">Toolkit</p>
+  <h2 class="syne">Skills & technologies</h2>
+  <div class="skills-bento">
+    <div class="sk-card">
+      <div class="sk-head">
+        <div class="sk-icon" style="background:rgba(0,212,255,0.1);color:var(--cyan)">🗄️</div>
+        <div>
+          <div class="sk-title">Data & SQL</div>
+          <div class="sk-sub">Querying, transformation, analysis</div>
+        </div>
+      </div>
+      <div class="chips">
+        <span class="chip">SQL</span>
+        <span class="chip">JOINs</span>
+        <span class="chip">Window Functions</span>
+        <span class="chip">GROUP BY</span>
+        <span class="chip">Subqueries</span>
+      </div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-head">
+        <div class="sk-icon" style="background:rgba(251,191,36,0.1);color:var(--amber)">📊</div>
+        <div>
+          <div class="sk-title">BI & Dashboards</div>
+          <div class="sk-sub">Data modelling, KPI design, reporting</div>
+        </div>
+      </div>
+      <div class="chips">
+        <span class="chip">Power BI</span>
+        <span class="chip">DAX</span>
+        <span class="chip">Star Schema</span>
+        <span class="chip">KPI Reporting</span>
+        <span class="chip">Drill-downs</span>
+      </div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-head">
+        <div class="sk-icon" style="background:rgba(0,229,160,0.1);color:var(--green)">🐍</div>
+        <div>
+          <div class="sk-title">Python & Excel</div>
+          <div class="sk-sub">EDA, automation, data processing</div>
+        </div>
+      </div>
+      <div class="chips">
+        <span class="chip">Python</span>
+        <span class="chip">Pandas</span>
+        <span class="chip">NumPy</span>
+        <span class="chip">Matplotlib</span>
+        <span class="chip">Seaborn</span>
+        <span class="chip">Advanced Excel</span>
+      </div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-head">
+        <div class="sk-icon" style="background:rgba(167,139,250,0.1);color:var(--purple)">⚙️</div>
+        <div>
+          <div class="sk-title">Core Competencies</div>
+          <div class="sk-sub">Analytics, process, collaboration</div>
+        </div>
+      </div>
+      <div class="chips">
+        <span class="chip">Data Visualization</span>
+        <span class="chip">Stakeholder Reporting</span>
+        <span class="chip">Dashboard Development</span>
+        <span class="chip">Process Improvement</span>
+        <span class="chip">MS Visio</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule"/>
+
+<!-- ══ PROJECTS ══ -->
+<section class="page" id="projects">
+  <p class="sec-eye">Work</p>
+  <h2 class="syne">Featured projects</h2>
+  <div class="proj-bento">
+
+    <!-- Project 1 -->
+    <div class="proj-card">
+      <span class="proj-num">01</span>
+      <div class="proj-tag" style="background:rgba(0,212,255,0.1);color:var(--cyan);border:1px solid rgba(0,212,255,0.2)">SQL · Power BI</div>
+      <div class="proj-title">Retail Customer Trend Analysis</div>
+      <div class="proj-desc">Analysed 50,000+ retail transaction records using SQL to identify customer purchasing behaviour and high-performing product categories. Discovered that 15–20% of revenue was driven by key segments, enabling targeted marketing and inventory strategies.</div>
+      <div class="proj-metrics">
+        <span class="metric"><strong>50K+</strong> records</span>
+        <span class="metric"><strong>12+</strong> KPIs visualised</span>
+        <span class="metric"><strong>15–20%</strong> revenue drivers found</span>
+      </div>
+      <div class="proj-footer">
+        <div class="proj-stack">
+          <span class="stack-chip">SQL</span>
+          <span class="stack-chip">·</span>
+          <span class="stack-chip">Power BI</span>
+          <span class="stack-chip">·</span>
+          <span class="stack-chip">DAX</span>
+        </div>
+        <div class="proj-arrow">&#x2197;</div>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="proj-card">
+      <span class="proj-num">02</span>
+      <div class="proj-tag" style="background:rgba(0,229,160,0.1);color:var(--green);border:1px solid rgba(0,229,160,0.2)">Python · MySQL · Power BI</div>
+      <div class="proj-title">Banking Customer Analytics</div>
+      <div class="proj-desc">Built an end-to-end analytics pipeline — extracted MySQL data, cleaned 12 financial attributes using Pandas & NumPy. Performed EDA on 7 banking product variables and segmented customers by income, risk, and loyalty. Built a 3-page Power BI dashboard tracking 5+ KPIs.</div>
+      <div class="proj-metrics">
+        <span class="metric"><strong>12</strong> financial attributes</span>
+        <span class="metric"><strong>5+</strong> KPIs tracked</span>
+        <span class="metric"><strong>3-page</strong> dashboard</span>
+      </div>
+      <div class="proj-footer">
+        <div class="proj-stack">
+          <span class="stack-chip">Python</span>
+          <span class="stack-chip">·</span>
+          <span class="stack-chip">MySQL</span>
+          <span class="stack-chip">·</span>
+          <span class="stack-chip">Power BI</span>
+        </div>
+        <div class="proj-arrow">&#x2197;</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="rule"/>
+
+<!-- ══ EXPERIENCE ══ -->
+<section class="page" id="experience">
+  <p class="sec-eye">Background</p>
+  <h2 class="syne">Experience & education</h2>
+  <div class="timeline">
+
+    <div class="tl-card work">
+      <div class="tl-accent" style="background:linear-gradient(180deg,var(--cyan),var(--purple))"></div>
+      <div class="tl-head">
+        <div>
+          <div class="tl-role">Analyst</div>
+          <div class="tl-co">Proclink Consulting Services LLP &nbsp;·&nbsp; Hyderabad, India</div>
+        </div>
+        <span class="tl-badge">Jul 2024 – Present</span>
+      </div>
+      <ul class="tl-ul">
+        <li>Conducted multi-asset comparative analysis across large operational datasets, enabling <strong>performance benchmarking across 3 business units</strong>.</li>
+        <li>Designed and executed <strong>50+ structured test cases</strong> to validate analytical outputs and deliver data-backed recommendations to stakeholders.</li>
+        <li>Transformed real-time operational data into <strong>trend analyses and performance deviation reports</strong> for leadership decision-making.</li>
+        <li>Developed monthly and quarterly <strong>KPI performance reports</strong>, consolidating datasets into executive-ready insights.</li>
+        <li>Collaborated with <strong>5+ cross-functional client stakeholders</strong> to gather, validate and structure data requirements.</li>
+        <li>Reduced reporting preparation time by <strong>20%</strong> through standardised documentation and data reporting structures.</li>
+      </ul>
+    </div>
+
+    <div class="tl-card edu">
+      <div class="tl-accent" style="background:var(--purple)"></div>
+      <div class="tl-head">
+        <div>
+          <div class="tl-role">B.Tech — Chemical Engineering</div>
+          <div class="tl-co">National Institute of Technology, Calicut</div>
+        </div>
+        <span class="tl-badge">2020 – 2024</span>
+      </div>
+      <ul class="tl-ul">
+        <li>CGPA: <strong>7.99 / 10</strong></li>
+        <li>Event Coordinator, Ragam Cultural Fest — managed logistics and volunteers for <strong>100+ participants</strong>.</li>
+        <li>Organiser, Blood Donation & Awareness Camp — impacted <strong>300+ people</strong>.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<hr class="rule"/>
+
+<!-- ══ CONTACT ══ -->
+<section class="page" id="contact">
+  <div class="contact-box">
+    <p class="sec-eye" style="justify-content:center">Let's connect</p>
+    <h2 class="syne">Open to new roles</h2>
+    <p>Actively looking for data analytics and business intelligence positions. I'd love to hear from you.</p>
+    <div class="contact-links">
+      <a class="cl" href="mailto:kishan1602kumar@gmail.com">
+        <span class="cl-dot" style="background:var(--cyan)"></span>
+        kishan1602kumar@gmail.com
+      </a>
+      <a class="cl" href="https://linkedin.com/in/kishan-kumar-620b8a200" target="_blank">
+        <span class="cl-dot" style="background:var(--purple)"></span>
+        LinkedIn
+      </a>
+      <a class="cl" href="tel:+917079102754">
+        <span class="cl-dot" style="background:var(--green)"></span>
+        +91 70791 02754
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="ft">© 2025 Kishan Kumar · Hyderabad, India</span>
+  <span class="fu">kishankumar.github.io</span>
+</footer>
+
+<script>
+// Animated dot-grid background
+(function(){
+  const c = document.getElementById('grid-canvas');
+  const ctx = c.getContext('2d');
+  let W, H, dots=[], mouse={x:-999,y:-999};
+  const SPACING=42, R=1.2, HOVER_R=50;
+
+  function resize(){
+    W=c.width=window.innerWidth;
+    H=c.height=window.innerHeight;
+    dots=[];
+    for(let x=SPACING/2;x<W;x+=SPACING)
+      for(let y=SPACING/2;y<H;y+=SPACING)
+        dots.push({x,y,ox:x,oy:y,vx:0,vy:0});
+  }
+
+  window.addEventListener('resize',resize);
+  window.addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    dots.forEach(d=>{
+      const dx=mouse.x-d.x, dy=mouse.y-d.y;
+      const dist=Math.sqrt(dx*dx+dy*dy);
+      const pull=Math.max(0,(HOVER_R-dist)/HOVER_R);
+      d.x+=(d.ox-d.x)*0.08 - dx*pull*0.12;
+      d.y+=(d.oy-d.y)*0.08 - dy*pull*0.12;
+      const bright=0.12+pull*0.5;
+      ctx.beginPath();
+      ctx.arc(d.x,d.y,R+pull*1.5,0,Math.PI*2);
+      ctx.fillStyle=`rgba(0,212,255,${bright})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  resize();draw();
+})();
+</script>
+
+</body>
+</html>
